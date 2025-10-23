@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vérification</title>
+    {% load static %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+    <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+    <link href="https://fonts.googleapis.com/css?family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        .services {
+            height: 100vh;
+            width: 100%;
+            padding: 180px 0;
+            background-image: url('../static/images/Wedding_7.jpg');
+            background-size: cover;
+        }
+        header{
+            border: 1px solid #f5f5f5;
+            
+        }
+        header .logo{
+            color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">Notre Grand Jour !</a>
+    </header>
+        <!-- Services section -->
+    <div id="services" class="services">
+        <!-- Formulaire de connexion invité -->
+        <div class="container mt-4" id="invite-login-container">
+            <h2 class="text-center mb-4">Identifiez-vous</h2>
+            <p class="text-center">Veuillez entrer votre nom et prénom pour vous identifier.</p>
+            <form id="invite-login-form" class="row g-2 justify-content-center align-items-center">
+                <div class="col-md-6">
+                    <input type="text" class="form-control" id="invite-nom" name="invite_nom" placeholder="Nom et prénom de l'invité" autocomplete="off" required>
+                    <div id="invite-suggestions" class="list-group position-absolute w-100" style="z-index: 1000;"></div>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-success">Verifier</button>
+                </div>
+            </form>
+            <div id="invite-login-message" class="mt-2"></div>
+        </div>
+    </div>
+      <!-- Javascript vendors -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/mcstudios/glightbox/dist/js/glightbox.min.js"></script>
+    <!-- customised javascript -->
+    <script src="{% static 'JS/isotope.js' %}"></script>
+    <script src="{% static 'JS/glightbox.js' %}"></script>
+    <script src="{% static 'JS/main.js' %}"></script>
+</body>
+<script>
+// Autocomplétion AJAX pour le champ nom/prénom invité
+const input = document.getElementById('invite-nom');
+const suggestionsBox = document.getElementById('invite-suggestions');
+let selectedInvite = null;
+
+input.addEventListener('input', function() {
+    const term = this.value.trim();
+    if (term.length < 2) {
+        suggestionsBox.innerHTML = '';
+        suggestionsBox.style.display = 'none';
+        return;
+    }
+    fetch(`/autocomplete-invite/?term=${encodeURIComponent(term)}`)
+        .then(response => response.json())
+        .then(data => {
+            suggestionsBox.innerHTML = '';
+            if (data.length > 0) {
+                data.forEach(suggestion => {
+                    const item = document.createElement('button');
+                    item.type = 'button';
+                    item.className = 'list-group-item list-group-item-action';
+                    item.textContent = suggestion;
+                    item.onclick = () => {
+                        input.value = suggestion;
+                        suggestionsBox.innerHTML = '';
+                        suggestionsBox.style.display = 'none';
+                    };
+                    suggestionsBox.appendChild(item);
+                });
+                suggestionsBox.style.display = 'block';
+            } else {
+                suggestionsBox.style.display = 'none';
+            }
+        });
+});
+
+// Cacher la liste si on clique ailleurs
+document.addEventListener('click', function(e) {
+    if (!suggestionsBox.contains(e.target) && e.target !== input) {
+        suggestionsBox.innerHTML = '';
+        suggestionsBox.style.display = 'none';
+    }
+});
+
+// Gestion du formulaire de connexion invité
+document.getElementById('invite-login-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const nomComplet = input.value.trim();
+    if (!nomComplet) return;
+    fetch('/check-invite/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCookie('csrftoken'),
+        },
+        body: JSON.stringify({ nom: nomComplet })
+    })
+    .then(response => response.json())
+    .then(data => {
+        const msg = document.getElementById('invite-login-message');
+        if (data.found) {
+            msg.innerHTML = '<div class="alert alert-success">Bienvenue ' + data.nom + ' ! Votre session est ouverte.<br><a href="accueil/" class="btn btn-primary mt-2">Aller au site</a></div>';
+            // Stocke aussi l'idInvite et le statut si présents
+            localStorage.setItem('invite_session', JSON.stringify({ nom: data.nom, session: true, idinvite: data.idinvite, codeStatut: data.codeStatut, idTable: data.idTable || null }));
+        } else {
+            msg.innerHTML = '<div class="alert alert-warning">Nom non trouvé. Vous pouvez continuer sans session.<br><a href="accueil/" class="btn btn-secondary mt-2">Aller au site</a></div>';
+            localStorage.setItem('invite_session', JSON.stringify({ nom: nomComplet, session: false }));
+        }
+    });
+});
+
+// Fonction utilitaire pour récupérer le CSRF token
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>
+</html>

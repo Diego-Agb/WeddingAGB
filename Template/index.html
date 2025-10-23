@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenue</title>
+    {% load static %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+    <link rel="stylesheet" href="{% static 'CSS/style.css' %}?v={{ now|date:'U' }}">
+    <link href="https://fonts.googleapis.com/css?family=Great+Vibes&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        .card-container {
+            width: 100%; /* ajuster la largeur */
+            max-width: 600px; /* Max width for a good mobile view */
+            background-color: #1a1a1a; /* Dark background for the card */
+            color: #ffffff; /* Default text color */
+            padding: 60px 40px;
+            text-align: center;
+            margin-top: 120px;
+            margin-left: 20px;
+            /* Create the arch shape using border-radius */
+            border-radius: 0 0 50% 50% / 0 0 10% 10%;
+            border-top-left-radius: 50%;
+            border-top-right-radius: 50%;
+            /* Box shadow to give it some depth, matching the image's overall feel */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Styling for the main title "CADEAUX" */
+        .title {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            /* Color matching the gold/yellow in the image */
+            color: #d4a74a;
+            letter-spacing: 2px;
+        }
+
+        /* Styling for all paragraphs */
+        .message-section p {
+            font-size: 1.2em;
+            font-family: 'Great Vibes', cursive;
+            color: #ffffff; /* Default text color */
+            line-height: 1;
+            margin-bottom: 10px;
+            padding: 0 10px; /* slight padding for inner text alignment */
+        }
+
+        /* Styling for the registration text (slightly smaller/different style in the image) */
+        .registration-note {
+            font-style: italic;
+            font-size: 1em;
+            margin-top: 40px;
+            padding: 0 10px;
+        }
+
+        /* Optional: Add a subtle text shadow for better readability on the dark background */
+        .message-section p, .registration-note {
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+        }
+        .Formalite {
+            margin-top: 50px;
+        }
+        .Formalite .text1 {
+            font-size: 1.2em;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">Notre Grand Jour</a>
+        <!--<a href="#" class="menu" onclick="toggleMenu()">
+            <ion-icon class="open" name="menu-outline"></ion-icon>
+            <ion-icon class="close" name="close-outline"></ion-icon>
+        </a>-->
+        <ul class="nav">
+            <li><a class="nav_btn active" href="/" onclick="resetHeader();"></a></li>
+            <li><a class="nav_btn" href="#" data-target="about"></a></li>
+            <li><a class="nav_btn" href="#" data-target="services"></a></li>
+            <li><a class="nav_btn" href="#" data-target="portfolio"></a></li>
+            <li><a class="nav_btn" href="#" data-target="contact"></a></li>
+        </ul>
+    </header>
+
+    <!-- Mobile navigation -->
+    <ul class="nav-mobile">
+            <li><a class="nav_btn active" href="/" onclick="resetHeader();">home</a></li>
+            <li><a class="nav_btn" href="#" data-target="about">invitation</a></li>
+            <li><a class="nav_btn" href="#" data-target="services">programme</a></li>
+            <li><a class="nav_btn" href="#" data-target="portfolio">images</a></li>
+            <li><a class="nav_btn" href="#" data-target="contact">contact</a></li>
+        </ul>
+
+    <!-- Banner -->
+    <div class="banner container-fluid">
+        <div class="bg-slide slide-1 active">
+            <div class="content">
+                <h2>Pauline & Exaucé</h2>
+                <p class="text-center">"Tout ce qui est né de Dieu triomphe du monde; et la victoire qui triomphe du monde, c`est notre foi." <br>1 Jean, 5:4</p>
+            </div>
+            <div class="circle bg">
+                <img src="{% static 'images/Wedding_5.jpg' %}" alt="">
+                
+            </div>
+        </div>
+        <div class="bg-slide slide-2">
+            <div class="content">
+                <h2>Pauline & Exaucé</h2>
+                <p>"Tout ce qui est né de Dieu triomphe du monde; et la victoire qui triomphe du monde, c`est notre foi."</p>
+            </div>
+            <div class="circle bg">
+                <img src="{% static 'images/Civil.jpg' %}" alt="">
+                <div class="circle large">
+                    <img src="{% static 'images/Civil.jpg' %}" alt="">
+                    <div class="circle small">
+                        <img src="{% static 'images/Civil.jpg' %}" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-slide slide-3">
+            <div class="content">
+                <h2>Pauline & Exaucé</h2>
+                <p>"Tout ce qui est né de Dieu triomphe du monde; et la victoire qui triomphe du monde, c`est notre foi."</p>
+            </div>
+            <div class="circle bg">
+                <img src="{% static 'images/Religieux.jpg' %}" alt="">
+                <div class="circle large">
+                    <img src="{% static 'images/Religieux.jpg' %}" alt="">
+                    <div class="circle small">
+                        <img src="{% static 'images/Religieux.jpg' %}" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <ul class="slide-loader">
+            <li><a class="slide_btn active" data-target="slide-1">1</a></li>
+            <li><a class="slide_btn" data-target="slide-2">2</a></li>
+            <li><a class="slide_btn" data-target="slide-3">3</a></li>
+        </ul>
+    </div>
+    <div class="share">
+        <p>Notre Grand Jour</p>
+    </div>
+
+    <div class="lead">
+        <svg viewBox="0 0 100 100" width="100" height="100">
+            <defs>
+                <path
+                    id="circle"
+                    d="
+                    M 50, 50
+                    m -37, 0
+                    a 37,37 0 1,1 74,0
+                    a 37,37 0 1,1 -74,0"
+                    />
+            </defs>
+            <text font-size="17">
+                <textPath xlink:href="#circle">
+                    Will you marry me, Baby...Yes I do...
+                </textPath>
+            </text>
+        </svg>
+        <a href="#" class="move-down" onclick="initNavigation();">
+            <ion-icon name="chevron-down-outline"></ion-icon>
+        </a>
+    </div>
+
+    <!-- Main start -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Laissez un message</h2>
+            {% if success %}
+                <div class="alert alert-success">Message envoyé avec succès !</div>
+            {% endif %}
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="nom" class="form-label">Nom</label>
+                    <input type="text" class="form-control" id="nom" name="nom" required>
+                </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea class="form-control" id="message" name="message" rows="3" required></textarea>
+                </div>
+                <button type="submit" name="envoyer_message" class="btn btn-primary">Envoyer</button>
+            </form>
+        </div>
+    </section>
+    <main>
+        <!-- about section -->
+        <section id="about" class="about">
+            <div class="container">
+                <div class="row">
+                    <h1>Invitation</h1>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="img-box">
+                            <img src="{% static 'images/Wedding_7.jpg' %}" alt="" class="img-fluid">
+                            <img src="{% static 'images/Wedding_9.jpg' %}" alt="" class="corner-img">
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <img src="{% static 'images/flower_5533846.png' %}" alt="" class="section-bg-img">
+                        <h4 id="invite-nom-dynamique"></h4>
+                        <!-- Le statut sera affiché avant le nom dynamiquement -->
+                        <p>
+                            C’est avec une immense joie que nous vous annonçons notre union, et nous aurons le bonheur de la célébrer entourés de nos proches.  
+                            À cette occasion, nous avons le plaisir de vous convier à la réception de notre mariage qui se tiendra le samedi 08 novembre 2025 à 19h.
+
+                        </p>
+                        <p>
+                            Votre présence à nos côtés rendra ce moment encore plus mémorable !  
+                            
+
+
+                        </p>
+                        <a href="#" class="section-btn" id="btn-download-invitation">Télécharger l'invitation</a>
+                    </div>
+                    <div class="card-container">
+                        <h1 class="title">Cadeaux</h1>
+
+                        <div class="message-section">
+                            <p>
+                                Votre présence à nos côtés est déjà un précieux cadeau !
+                            </p>
+
+                            <p>
+                                Cependant, si vous souhaitez nous témoigner votre affection, sous pli, un présent pécuniaire serait grandement apprécié !
+                            </p>
+
+                            <p class="registration-note">
+                                A cet effet, nous vous prierons de bien vouloir vous enregistrer à l'entrée.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="Formalite">
+                        <h3 class="title mb-4 text-center">Formalités</h3>
+                        <p class="text1 text-center">
+                            Cette invitation est strictement personnelle.
+                        </p>
+                        <p class="text1 text-center">
+                            Il sied de signaler que les enfants ne seront pas admis !
+                        </p>
+                    </div>
+                    <!-- Dress code section -->
+                        <div class="dress-code mt-5 col-lg-12">
+                            <h3 class="mb-4 text-center">Dress Code</h3>
+                            <p class="text1">
+                                Le « Black Tie » se traduit en français par « cravate noire » ou, plus simplement, 
+                                par le code vestimentaire « smoking » ou « tenue de gala ». Ce dress code formel exige 
+                                des hommes le port d'un smoking noir, d'une chemise blanche, et d'un nœud papillon noir. 
+                                Pour les femmes, il s'agit généralement d'une robe longue ou d'une tenue de soirée élégante.
+                            </p>
+                            <div class="row">
+                                <div class="col-lg-6 text-justify">
+                                    <h5 class="titledress">Pour les Hommes</h5>
+                                    <img src="{% static 'images/Modele_6.jpg' %}" alt="Dress code homme" class="img-fluid col-lg-4 rounded mb-2" style="max-width:420px;">
+                                    <img src="{% static 'images/Modele_7.jpg' %}" alt="Dress code homme" class="img-fluid col-lg-4 rounded mb-2" style="max-width:420px;">
+                                    <img src="{% static 'images/Modele_8.jpg' %}" alt="Dress code homme" class="img-fluid col-lg-4 rounded mb-2" style="max-width:420px;">
+                                    <img src="{% static 'images/Modele_5.jpg' %}" alt="Dress code homme" class="img-fluid col-lg-4 rounded mb-2" style="max-width:420px;">
+                                    
+                                </div>
+                                <div class="col-lg-6 text-justify">
+                                    <h5 class="titledress">Pour les Femmes</h5>
+                                    <img src="{% static 'images/Modele_1.jpg' %}" alt="Dress code homme" class="img-fluid col-lg-4 rounded mb-2" style="max-width:420px;">
+                                    <img src="{% static 'images/Modele_2.jpg' %}" alt="Dress code homme" class="img-fluid col-lg-4 rounded mb-2" style="max-width:420px;">
+                                    <img src="{% static 'images/Modele_3.jpg' %}" alt="Dress code homme" class="img-fluid col-lg-4 rounded mb-2" style="max-width:420px;">
+                                    <img src="{% static 'images/Modele_4.jpg' %}" alt="Dress code homme" class="img-fluid col-lg-4 rounded mb-2" style="max-width:420px;">
+                                    
+                                </div>
+                            </div>
+                        </div>
+                </div>
+            </div>
+            <div style="height: 85px;"></div>
+            
+            <div style="height: 85px;"></div>
+            <h2 class="ksold">Votre boisson</h2>
+            <div class="d-flex gap-2 justify-content-center py-5">
+                <div class="d-flex flex-wrap gap-2 justify-content-center w-100">
+                    <button class="btn rounded-pill px-3 mb-2" type="button">Beaufort</button>
+                    <button class="btn rounded-pill px-3 mb-2" type="button">Castel Beer</button>
+                    <button class="btn rounded-pill px-3 mb-2" type="button">Nkoy</button>
+                    <button class="btn rounded-pill px-3 mb-2" type="button">Coca Cola</button>
+                    <button class="btn rounded-pill px-3 mb-2" type="button">Fanta</button>
+                    <button class="btn rounded-pill mb-2" type="button">Maltina</button>
+                    <button class="btn rounded-pill px-3 mb-2" type="button">Vitalo</button>
+                    <button class="btn rounded-pill px-3 mb-2" type="button">Bavaria</button>
+                    <button class="btn rounded-pill px-3 mb-2" type="button">Sprite</button>
+                </div>
+            </div> 
+
+            
+            <div class="container contact">
+                <div class="row">
+                    <h1>Localisation de la salle</h1>
+                </div>
+                <div>
+                    <iframe style="border: 0; width: 100%; height: 270px;"
+                    src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d955.6872136803233!2d15.345340269532807!3d-4.383907999724388!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNMKwMjMnMDIuMSJTIDE1wrAyMCc0NS41IkU!5e1!3m2!1sfr!2scd!4v1758961402484!5m2!1sfr!2scd"
+                    frameborder="0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="row mt-5">
+                    <div class="col-lg-4">
+                        <div class="info">
+                            <div class="maison">
+                                <ion-icon name="home-outline"></ion-icon>
+                                <h4>Nom de la Salle</h4>
+                                <p>SUZANNE HOTEL, SALLE DE FÊTE <strong>ROMEO</strong></p>
+                            </div>
+                            <div class="address">
+                                <ion-icon name="location-outline"></ion-icon>
+                                <h4>Adresse de la salle:</h4>
+                                <p>13 H, Q/MBOLOKO C/MATETE</p>
+                            </div>
+                            <div class="email">
+                                <ion-icon name="mail-outline"></ion-icon>
+                                <h4>Email :</h4>
+                                <p>weddingagb@gmail.com</p>
+                            </div>
+                            <div class="phone">
+                                <ion-icon name="call-outline"></ion-icon>
+                                <h4>Appeler au :</h4>
+                                <p>+243 823 695 502</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="Contact" class="ksol col-12 col-lg-8 mt-4 mt-lg-0 d-flex justify-content-center">
+                        <div class="shadow p-3 p-md-4 w-100" style="max-width: 800px;">
+                            <h2 class="mb-4 text-center">Laissez un message</h2>
+                            {% if success %}
+                                <div class="alert alert-success">Message envoyé avec succès !</div>
+                            {% endif %}
+                            {% if error %}
+                                <div class="alert alert-danger">{{ error }}</div>
+                            {% endif %}
+                            <form method="post" action="#contact">
+                                {% csrf_token %}
+                                <div class="mb-3">
+                                    <label for="nom" class="form-label">Nom</label>
+                                    <input type="text" class="form-control form-control-lg" id="nom" name="nom" placeholder="Votre nom" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea class="form-control form-control-lg" id="message" name="message" rows="4" placeholder="Votre message..." required></textarea>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button type="submit" name="envoyer_message" class="btn btn-primary btn-lg">Envoyer</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Portfolio section -->
+        <section id="portfolio" class="portfolio">
+            <div class="container">
+                <div class="row">
+                    <h1>Our Portfolio</h1>
+                </div>
+                <ul id="portfolio-filter" class="d-flex justify-content-center">
+                    <li data-filter="*" class="filter-active">All</li>
+                    <li data-filter=".filter-Wedding">Wedding</li>
+                    <li data-filter=".filter
+                    <li data-filter=".filter-Honeymoon">Honeymoon</li>
+                </ul>
+                <div class="row portfolio-container">
+                    <div class="col-lg-4 col-md-6 portfolio-item filter-Wedding">
+                        <div class="portfolio-img">
+                            <img class="img-fluid" src="{% static 'images/12.jpg' %}" alt="">
+                        </div>
+                        <div class="portfolio-info">
+                            <h4>Wedding Planning 1</h4>
+                            <p>Wedding Planning 1</p>
+                            <a href="images/WhatsApp Image 2025-07-23 à 06.43.31_b863ef77.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Wedding Planning 1">
+                                <ion-icon class="add-outline"></ion-icon>
+                            </a>
+                            <a href="#" class="details-link" title="More Details">
+                                <ion-icon class="link-outline"></ion-icon>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 portfolio-item filter-Ceremony">
+                        <div class="portfolio-img">
+                            <img class="img-fluid" src="{% static 'images/12.jpg' %}" alt="">
+                        </div>
+                        <div class="portfolio-info">
+                            <h4>Wedding Planning 1</h4>
+                            <p>Wedding Planning 1</p>
+                            <a href="images/WhatsApp Image 2025-07-23 à 06.43.31_b863ef77.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Wedding Planning 1">
+                                <ion-icon class="add-outline"></ion-icon>
+                            </a>
+                            <a href="#" class="details-link" title="More Details">
+                                <ion-icon class="link-outline"></ion-icon>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 portfolio-item filter-Wedding">
+                        <div class="portfolio-img">
+                            <img class="img-fluid" src="{% static 'images/12.jpg' %}" alt="">
+                        </div>
+                        <div class="portfolio-info">
+                            <h4>Wedding Planning 1</h4>
+                            <p>Wedding Planning 1</p>
+                            <a href="images/WhatsApp Image 2025-07-23 à 06.43.31_b863ef77.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Wedding Planning 1">
+                                <ion-icon class="add-outline"></ion-icon>
+                            </a>
+                            <a href="#" class="details-link" title="More Details">
+                                <ion-icon class="link-outline"></ion-icon>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 portfolio-item filter-Wedding">
+                        <div class="portfolio-img">
+                            <img class="img-fluid" src="{% static 'images/12.jpg' %}" alt="">
+                        </div>
+                        <div class="portfolio-info">
+                            <h4>Wedding Planning 1</h4>
+                            <p>Wedding Planning 1</p>
+                            <a href="images/WhatsApp Image 2025-07-23 à 06.43.31_b863ef77.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Wedding Planning 1">
+                                <ion-icon class="add-outline"></ion-icon>
+                            </a>
+                            <a href="#" class="details-link" title="More Details">
+                                <ion-icon class="link-outline"></ion-icon>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 portfolio-item filter-Wedding">
+                        <div class="portfolio-img">
+                            <img class="img-fluid" src="{% static 'images/12.jpg' %}" alt="">
+                        </div>
+                        <div class="portfolio-info">
+                            <h4>Wedding Planning 1</h4>
+                            <p>Wedding Planning 1</p>
+                            <a href="images/WhatsApp Image 2025-07-23 à 06.43.31_b863ef77.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Wedding Planning 1">
+                                <ion-icon class="add-outline"></ion-icon>
+                            </a>
+                            <a href="#" class="details-link" title="More Details">
+                                <ion-icon class="link-outline"></ion-icon>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 portfolio-item filter-Wedding">
+                        <div class="portfolio-img">
+                            <img class="img-fluid" src="{% static 'images/12.jpg' %}" alt="">
+                        </div>
+                        <div class="portfolio-info">
+                            <h4>Wedding Planning 1</h4>
+                            <p>Wedding Planning 1</p>
+                            <a href="images/WhatsApp Image 2025-07-23 à 06.43.31_b863ef77.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Wedding Planning 1">
+                                <ion-icon class="add-outline"></ion-icon>
+                            </a>
+                            <a href="#" class="details-link" title="More Details">
+                                <ion-icon class="link-outline"></ion-icon>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Contact section -->
+    </main>
+    <!-- about section -->
+
+    <!-- Services section -->
+
+    <!-- Portfolio section -->
+
+    <!-- Contact section -->
+
+    <!-- Main end -->
+
+    <!-- Javascript vendors -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/mcstudios/glightbox/dist/js/glightbox.min.js"></script>
+    <!-- customised javascript -->
+    <script src="{% static 'JS/isotope.js' %}?v={{ now|date:'U' }}"></script>
+    <!--<script src="{% static 'JS/glightbox.js' %}?v={{ now|date:'U' }}"></script>-->
+    <script src="{% static 'JS/main.js' %}?v={{ now|date:'U' }}"></script>
+    <script>
+// Gestion du choix de boisson par l'invité
+document.addEventListener('DOMContentLoaded', function() {
+    const boissonButtons = document.querySelectorAll('.ksold ~ .d-flex button');
+    if (boissonButtons.length > 0) {
+        boissonButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const boisson = this.textContent.trim();
+                // Récupère l'id de l'invité depuis la session
+                let session = localStorage.getItem('invite_session');
+                let idinvite = null;
+                if (session) {
+                    try {
+                        const data = JSON.parse(session);
+                        // Correction : idinvite peut être data.id ou data.idinvite ou data.nom (selon backend)
+                        if (data && data.session) {
+                            if (data.idinvite) {
+                                idinvite = data.idinvite;
+                            } else if (data.id) {
+                                idinvite = data.id;
+                            } else if (data.nom) {
+                                // fallback: utiliser le nom comme identifiant si pas d'id
+                                idinvite = data.nom;
+                            }
+                        }
+                    } catch(e) {}
+                }
+                if (!idinvite) {
+                    alert("Veuillez d'abord vous connecter comme invité.");
+                    return;
+                }
+                // Enregistre en session
+                localStorage.setItem('invite_boisson', JSON.stringify({ idinvite: idinvite, boisson: boisson }));
+                // Envoie à l'API backend
+                fetch('/enregistrer-boisson/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken'),
+                    },
+                    body: JSON.stringify({ idinvite: idinvite, boisson: boisson })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        btn.classList.add('btn-success');
+                        btn.classList.remove('btn-outline-primary');
+                        alert('Votre choix de boisson a été enregistré !');
+                    } else {
+                        alert('Erreur lors de l\'enregistrement.');
+                    }
+                })
+                .catch(() => alert('Erreur de connexion au serveur.'));
+            });
+        });
+    }
+});
+// Autocomplétion AJAX pour le champ nom/prénom invité
+const input = document.getElementById('invite-nom');
+const suggestionsBox = document.getElementById('invite-suggestions');
+let selectedInvite = null;
+
+if (input) {
+    input.addEventListener('input', function() {
+        const term = this.value.trim();
+        if (term.length < 2) {
+            suggestionsBox.innerHTML = '';
+            suggestionsBox.style.display = 'none';
+            return;
+        }
+        fetch(`/autocomplete-invite/?term=${encodeURIComponent(term)}`)
+            .then(response => response.json())
+            .then(data => {
+                suggestionsBox.innerHTML = '';
+                if (data.length > 0) {
+                    data.forEach(suggestion => {
+                        const item = document.createElement('button');
+                        item.type = 'button';
+                        item.className = 'list-group-item list-group-item-action';
+                        item.textContent = suggestion;
+                        item.onclick = () => {
+                            input.value = suggestion;
+                            suggestionsBox.innerHTML = '';
+                            suggestionsBox.style.display = 'none';
+                        };
+                        suggestionsBox.appendChild(item);
+                    });
+                    suggestionsBox.style.display = 'block';
+                } else {
+                    suggestionsBox.style.display = 'none';
+                }
+            });
+    });
+}
+
+// Cacher la liste si on clique ailleurs
+document.addEventListener('click', function(e) {
+    if (typeof suggestionsBox !== 'undefined' && suggestionsBox && input) {
+        if (!suggestionsBox.contains(e.target) && e.target !== input) {
+            suggestionsBox.innerHTML = '';
+            suggestionsBox.style.display = 'none';
+        }
+    }
+});
+
+
+
+// Fonction utilitaire pour récupérer le CSRF token
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>
+<script>
+// Affichage dynamique du nom invité ligne 160 :
+window.addEventListener('DOMContentLoaded', function() {
+    const session = localStorage.getItem('invite_session');
+    if (session) {
+        try {
+            const data = JSON.parse(session);
+            if (data && data.session) {
+                const nomElem = document.getElementById('invite-nom-dynamique');
+                if (nomElem) {
+                    let statut = data.statut ? data.statut.trim() : '';
+                    let nom = data.nom ? data.nom.trim() : '';
+                    let prenom = data.prenom ? data.prenom.trim() : '';
+                    // Si le backend fournit les champs séparés
+                    if (statut && statut.toLowerCase() === 'Couple') {
+                        // Pour couple, affiche: Couple Nom
+                        if (nom) {
+                            nomElem.textContent = statut + ' ' + nom;
+                        } else if (data.nom) {
+                            // fallback découpe
+                            const parts = data.nom.trim().split(/\s+/);
+                            nomElem.textContent = statut + ' ' + parts[0];
+                        } else {
+                            nomElem.textContent = statut;
+                        }
+                    } else {
+                        // Pour les autres, affiche: Statut Prénom Nom
+                        if (prenom && nom) {
+                            nomElem.textContent = statut + ' ' + prenom + ' ' + nom;
+                        } else if (data.nom) {
+                            // découpe : on suppose que le premier mot est le prénom, le reste le nom
+                            const parts = data.nom.trim().split(/\s+/);
+                            if (parts.length >= 2) {
+                                prenom = parts[0];
+                                nom = parts.slice(1).join(' ');
+                                nomElem.textContent = statut + ' ' + prenom + ' ' + nom;
+                            } else {
+                                nomElem.textContent = statut + ' ' + data.nom;
+                            }
+                        } else {
+                            nomElem.textContent = statut;
+                        }
+                    }
+                }
+            }
+        } catch(e) {}
+    }
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const btnDownload = document.getElementById('btn-download-invitation');
+    // NOTE: L'URL est ici pour référence, mais la ligne 61 l'écrase. Assurez-vous d'utiliser la bonne URL à la ligne 61.
+    const URL_DE_VOTRE_IMAGE = '/static/img/invitation_modele.jpg'; 
+
+    if (btnDownload) {
+        btnDownload.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            // --- 1. Récupération des données de la session ---
+            let nomInvite = 'Invité'; // Valeur par défaut
+            let nomTable = '';
+            const sessionData = localStorage.getItem('invite_session');
+            if (sessionData) {
+                try {
+                    const data = JSON.parse(sessionData);
+                    if (data.nom) {
+                        // Utilise le format complet "Cher/Chère Nom"
+                        nomInvite = `Cher/Chère ${data.nom.trim()}`;
+                    }
+                    if (data.table) {
+                        nomTable = data.table;
+                    }
+                } catch(e) { /* En cas d'erreur JSON, on utilise les valeurs par défaut */ }
+            }
+
+            // ------------------------------------------------------------------
+            // --- 2. MODIFICATION CLÉ : Initialisation du PDF en mode PORTRAIT ---
+            // ------------------------------------------------------------------
+            const pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
+            const pageWidth = pdf.internal.pageSize.getWidth();
+            const pageHeight = pdf.internal.pageSize.getHeight();
+            
+            // --- 3. Intégration de l'Image de Fond ---
+            
+            const img = new Image();
+            img.onload = function() {
+                // Calculez les dimensions pour couvrir la page sans déformation majeure
+                // Si l'image est un A4 portrait, utilisez les dimensions de la page PDF (pageWidth, pageHeight)
+                const imgWidth = pageWidth;
+                const imgHeight = pageHeight;
+                
+                // Ajoute l'image en tant que fond
+                pdf.addImage(this, 'JPEG', 0, 0, imgWidth, imgHeight);
+
+                // ------------------------------------------------------------------
+                // --- 4. ATTENTION : Les coordonnées doivent être réajustées pour le mode portrait ---
+                // ------------------------------------------------------------------
+
+                const X_CENTRE = pageWidth / 2;
+                // Ajuster ces hauteurs car la page est maintenant plus haute et moins large
+                const Y_NOM = 110;  // <-- AJUSTER CETTE HAUTEUR pour le portrait
+                const Y_TABLE = 350; // <-- AJUSTER CETTE HAUTEUR pour le portrait
+
+                pdf.setFont('Courier', 'bold'); 
+                pdf.setFontSize(20);
+                pdf.setTextColor(250, 195, 45); // Couleur Dorée (#fac32d)
+                pdf.text(nomInvite, X_CENTRE, Y_NOM, { align: 'center' });
+
+
+                // --- 5. Superposition du Nom de la Table ---
+                if (nomTable) {
+                    pdf.setFont('Courier', 'normal'); 
+                    pdf.setFontSize(18);
+                    pdf.setTextColor(60, 60, 60); 
+                    pdf.text(`Votre table : ${nomTable}`, X_CENTRE, Y_TABLE, { align: 'center' });
+                }
+
+                // --- 6. Sauvegarde ---
+                pdf.save('votre_invitation.pdf');
+            };
+            
+            img.onerror = function() {
+                alert("Erreur lors du chargement de l'image d'invitation. Veuillez vérifier l'URL.");
+            };
+
+            // ATTENTION: Assurez-vous que cette image (Invite.jpg) est au format portrait A4.
+            img.src = "../static/images/Invite.jpg"; 
+        });
+    }
+});
+</script>
+</body>
+</html>
